@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://janakrathi.github.io/sitemap.xml
