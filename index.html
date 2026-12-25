@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Janak Rathi: AI receptionists for local businesses</title>
+<meta name="description" content="I set up an AI receptionist that answers the calls you can't, books the job and texts you the details. Hear it take a call.">
+<meta name="theme-color" content="#020308">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Janak Rathi: AI receptionists for local businesses">
+<meta property="og:description" content="It answers the calls you can't, books the job and texts you the details. Hear it take a call.">
+<meta property="og:image" content="https://janakrathi.github.io/og.jpg">
+<meta property="og:url" content="https://janakrathi.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#020308;--panel:#060912;--line:#223056;--edge:#3d5191;--ink:#f5f7fc;--soft:#b4bfda;--mute:#8e9bbd;--blue:#5b7dff;--pale:#b9c8ff;--r:4px;--pad:clamp(18px,4vw,64px);--gap:clamp(96px,15vh,168px)}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:500 19px/1.45 Urbanist,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p,ol{margin:0;padding:0}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,76px)}
+h3{font-weight:600;letter-spacing:-.02em;line-height:1.15}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.skip{position:absolute;left:12px;top:-70px;z-index:9;background:#fff;color:#05070e;padding:12px 16px;border-radius:var(--r)}
+.skip:focus{top:12px}
+.in{width:min(1240px,calc(100vw - 2*var(--pad)));margin-inline:auto}
+.lead{color:var(--soft);font-size:clamp(19px,1.6vw,22px);margin-top:18px;max-width:34em;text-wrap:pretty}
+
+/* Background: hard-edged beams with light travelling along them. Vector only, nothing blurred. */
+.beams{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.beams .run{animation:run var(--t) linear infinite;animation-delay:var(--d)}
+@keyframes run{from{transform:translate(0,0)}to{transform:translate(var(--x),var(--y))}}
+.beams .dash{animation:dash 14s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-402}}
+
+.btn{min-height:56px;padding:0 24px;border:1px solid #fff;border-radius:var(--r);background:#fff;color:#05070e;font-weight:600;font-size:19px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:transform .12s,background .12s,border-color .12s}
+.btn:hover{transform:translateY(-2px);background:var(--pale);border-color:var(--pale)}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:var(--panel);color:#fff;border-color:var(--edge)}
+.btn.alt:hover{background:#17224a;border-color:#fff}
+.btn svg{width:14px;height:14px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+header{position:fixed;left:0;right:0;top:0;z-index:5;border-bottom:1px solid transparent;transition:background .2s,border-color .2s}
+header.on{background:var(--bg);border-color:var(--line)}
+header .in{height:72px;display:flex;align-items:center;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:20px;letter-spacing:-.015em;text-decoration:none;margin-right:auto}
+.brand svg{width:26px;height:26px}
+.brand span{opacity:0;transition:opacity .2s}
+header.on .brand span{opacity:1}
+nav{display:flex}
+nav a{min-height:44px;padding:0 14px;display:flex;align-items:center;text-decoration:none;font-size:17px;color:#d5dcf0;text-underline-offset:6px}
+nav a:hover{color:#fff;text-decoration:underline}
+header .btn{min-height:44px;padding:0 18px;font-size:17px;margin-left:8px}
+
+/* Hero: the name, one line, one action, and the product rising from the bottom edge */
+.hero{position:relative;min-height:max(100svh,700px);display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(84px,11.5vh,118px);overflow:hidden}
+.role{font-size:clamp(19px,1.8vw,24px);color:#d5dcf0}
+h1{font-size:clamp(64px,min(13.4vw,19vh),184px);letter-spacing:-.05em;line-height:.98;margin-top:6px;white-space:nowrap}
+.hero .say{font-size:clamp(19px,1.75vw,23px);line-height:1.38;color:#dfe5f6;max-width:min(29em,calc(100vw - 2*var(--pad)));margin:clamp(12px,2.2vh,22px) 0 clamp(18px,2.8vh,28px);text-wrap:balance}
+.hero .row{justify-content:center}
+.hero>*:not(.rise){animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.rise{animation:up .7s .1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(26px);opacity:0}}
+
+.rise{position:relative;flex:1 1 320px;min-height:320px;width:100%;margin-top:clamp(26px,4.4vh,46px);display:flex;justify-content:center}
+.phone{position:relative;width:min(430px,calc(100vw - 2*var(--pad)));height:100%;min-height:320px;display:flex;flex-direction:column;align-items:center;padding:18px 20px 0;border:2px solid #5c73b8;border-bottom:0;border-radius:40px 40px 0 0;background:#02040a;overflow:hidden}
+.phone[data-state=idle]{cursor:pointer}
+.phone:before{content:"";width:78px;height:6px;border-radius:3px;background:#26345f;flex:none;margin-bottom:14px}
+.plabel{font-size:17px;color:var(--soft)}
+.big{font-size:36px;line-height:1.15;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.keys{display:flex;gap:76px;margin:auto 0;padding-bottom:14px}
+.keys i{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#e0383e}
+.keys i+i{background:#1f9d55}
+.keys svg{width:28px;height:28px;fill:#fff}
+.keys i:first-child svg{transform:rotate(135deg)}
+.log{display:none;flex:1;min-height:0;width:100%;overflow-y:auto;text-align:left;flex-direction:column;gap:10px;margin-top:12px;padding:14px 2px 20px;border-top:1px solid #18213f;scrollbar-width:none}
+.log::-webkit-scrollbar{display:none}
+.line{max-width:86%;padding:10px 14px;border-radius:14px;font-size:17px;line-height:1.36}
+.line.a{background:#2746b8;align-self:flex-start;border-bottom-left-radius:3px}
+.line.c{background:#182344;align-self:flex-end;border-bottom-right-radius:3px}
+.line em{font-style:normal;opacity:0}
+.line em.on{opacity:1}
+.sms{display:none;width:100%;margin:18px 0 auto;padding:14px 16px;border-radius:14px;background:#f5f7fc;color:#0a1020;font-size:18px;line-height:1.36;text-align:left}
+.sms b{display:flex;justify-content:space-between;color:#42507c;font-weight:600;font-size:15px;margin-bottom:3px}
+[data-state=ringing]{border-color:#fff;animation:buzz .12s steps(2) infinite}
+@keyframes buzz{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+[data-state=live] .keys,[data-state=done] .keys{display:none}
+[data-state=live] .log{display:flex}
+[data-state=live] .big{font-size:26px}
+[data-state=done] .sms{display:block;animation:up .35s cubic-bezier(.2,.9,.3,1)}
+
+/* Photo slot: add janak.png (cut-out, no background) and class="hero has-photo". See README. */
+.me{display:none}
+.has-photo .me{display:block;position:absolute;left:50%;bottom:0;height:116%;max-width:none;transform:translateX(-78%)}
+.has-photo .phone{width:340px;transform:none;margin-left:min(430px,34vw)}
+
+.solid{background:var(--bg);border-top:1px solid var(--line);padding-block:var(--gap)}
+
+.trades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:clamp(32px,5vh,52px)}
+.trades a{min-height:78px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #2c3c70;border-radius:var(--r);text-decoration:none;font-size:22px;letter-spacing:-.01em;transition:transform .12s,background .12s,color .12s}
+.trades a:hover{background:#fff;color:#05070e;transform:translateY(-2px)}
+.trades a:active{transform:translateY(1px)}
+.trades svg{width:14px;height:14px;fill:#7f99ff;flex:none}
+.trades a:hover svg{fill:#05070e}
+
+.offer{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(36px,6vh,64px);padding:clamp(24px,4vw,56px);background:#2340a6;border-radius:var(--r)}
+.offer h3{font-size:clamp(34px,4.2vw,60px);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+.offer p{font-size:clamp(19px,1.6vw,22px);color:#e6ebff;margin-top:16px;max-width:27em;text-wrap:pretty}
+.price strong{display:block;font-weight:500;font-size:clamp(54px,6.6vw,96px);line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.price p{margin:10px 0 24px}
+.also{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,80px)}
+.also>div{padding:clamp(28px,4vh,44px) 0;border-bottom:1px solid var(--line)}
+.also h3{font-size:28px}
+.also p{color:var(--soft);margin-top:10px;max-width:28em}
+.also p.cost{color:#fff;font-weight:600;margin-top:16px}
+.first{display:grid;grid-template-columns:auto 1fr;gap:6px clamp(18px,3vw,40px);align-items:center;margin-top:clamp(32px,5vh,52px)}
+.first strong{font-weight:500;font-size:clamp(52px,6vw,84px);letter-spacing:-.045em;line-height:1;color:var(--pale)}
+.first p{font-size:clamp(20px,1.8vw,24px);line-height:1.35;max-width:27em;text-wrap:balance}
+
+.steps{list-style:none;counter-reset:s;margin-top:clamp(36px,6vh,64px);border-top:1px solid var(--line)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:clamp(54px,9vw,150px) 1fr 1.15fr;gap:clamp(12px,3vw,48px);align-items:baseline;padding:clamp(24px,4vh,40px) 0;border-bottom:1px solid var(--line)}
+.steps li:before{content:counter(s);font-size:clamp(40px,5vw,72px);line-height:1;letter-spacing:-.04em;color:#7f99ff}
+.steps h3{font-size:clamp(25px,2.5vw,34px)}
+.steps p{color:var(--soft);max-width:30em}
+
+.work{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,64px) clamp(20px,2.6vw,36px);margin-top:clamp(36px,6vh,64px)}
+.work a{text-decoration:none;display:block}
+.work a:first-child{grid-column:1/-1}
+.shot{display:block;overflow:hidden;border:1px solid var(--line);border-radius:var(--r);background:#0b1122}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.work a:first-child img{aspect-ratio:2/1}
+.work a:hover img{transform:scale(1.02)}
+.work h3{font-size:28px;margin-top:18px}
+.work a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.work p{color:var(--soft);margin-top:4px}
+
+.faq{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(28px,5vw,80px);align-items:start}
+.faq h2{font-size:clamp(38px,4.6vw,64px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;min-height:72px;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:23px;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--pale)}
+summary svg{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:2;fill:none;transition:transform .2s}
+details[open] summary svg{transform:rotate(45deg)}
+details p{color:var(--soft);padding:0 44px 24px 0;max-width:36em}
+
+.end{min-height:92svh;display:grid;align-content:center;justify-items:center;text-align:center;padding-block:var(--gap);border-top:1px solid var(--line)}
+.end h2{font-size:clamp(44px,7.4vw,112px);max-width:10em;margin-inline:auto}
+.end p{font-size:clamp(20px,1.9vw,25px);color:#dfe5f6;margin:22px 0 32px;max-width:26em;text-wrap:balance}
+.end .row{justify-content:center}
+footer{background:var(--bg);border-top:1px solid var(--line);color:var(--mute);font-size:16px}
+footer .in{padding-block:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px}
+footer a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px}
+footer a:hover{color:#fff}
+footer span:last-child{margin-left:auto}
+
+@media (max-width:1000px){
+  .trades{grid-template-columns:repeat(3,1fr)}
+  .offer{grid-template-columns:1fr;align-items:start}
+  .faq{grid-template-columns:1fr}
+  .has-photo .me{transform:translateX(-66%)}
+}
+@media (max-width:720px){
+  #beamL{transform:translate(330px,60px)}
+  #beamR{transform:translate(-400px,40px)}
+  nav{display:none}
+  .trades{grid-template-columns:1fr 1fr}
+  .trades a{min-height:60px;padding:0 14px;font-size:18px}
+  .also,.work{grid-template-columns:1fr}
+  .work a:first-child img{aspect-ratio:16/10}
+  .steps li{grid-template-columns:44px 1fr;gap:8px 12px}
+  .steps p{grid-column:2}
+  .hero .row{width:calc(100vw - 2*var(--pad))}
+  .hero .btn{flex:1;padding:0 12px;font-size:18px;white-space:nowrap}
+  .offer .btn,.end .btn{width:100%}
+  .first{grid-template-columns:1fr}
+  footer span:last-child{margin-left:0}
+  .has-photo .phone{display:none}
+  .has-photo .me{height:104%;transform:translateX(-50%)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#trades">Skip to the demos</a>
+<svg class="beams" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs></defs><g id="beamL"></g><g id="beamR"></g></svg>
+
+<header id="top"><div class="in">
+  <a class="brand" href="#" aria-label="Janak Rathi, back to top"><svg viewBox="0 0 26 26" aria-hidden="true"><path fill="#fff" d="M8 2h7l-5 22H3z"/><path fill="#5b7dff" d="M18 2h5l-5 22h-5z"/></svg><span>Janak Rathi</span></a>
+  <nav aria-label="Main"><a href="#services">Services and prices</a><a href="#work">My work</a><a href="#questions">Questions</a></nav>
+  <a class="btn" data-mail href="mailto:janakrathi7@gmail.com">Email me</a>
+</div></header>
+
+<main>
+  <section class="hero">
+    <p class="role">AI receptionists for local businesses</p>
+    <h1>Janak Rathi</h1>
+    <p class="say">I set up an AI that answers the calls you can't. It books the job and texts you the details.</p>
+    <div class="row">
+      <button class="btn" id="play" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path id="playIcon" fill="currentColor" d="M2 0l11 7-11 7z"/></svg><span id="playText">Hear it take a call</span></button>
+      <a class="btn alt" data-mail href="mailto:janakrathi7@gmail.com">Email me</a>
+    </div>
+    <div class="rise">
+      <!-- photo slot: <img class="me" src="janak.png" alt="Janak Rathi"> -->
+      <div class="phone" id="phone" data-state="idle">
+        <span class="plabel" id="plabel" role="status">Demo: incoming call</span>
+        <span class="big" id="big">(512) 555-0178</span>
+        <div class="keys" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path id="ph" d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.2 11.400 11.400 0 0 0 3.600.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1 11.400 11.400 0 0 0 .6 3.600 1 1 0 0 1-.3 1z"/></svg></i><i><svg viewBox="0 0 24 24"><use href="#ph"/></svg></i></div>
+        <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Demo call"></div>
+        <div class="sms"><b><span>AI receptionist</span><span>now</span></b>New job: Marcus Bell, (512) 555-0178. Water through kitchen ceiling. Booked: today, 8 to 9 am.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solid" id="trades">
+    <div class="in">
+      <h2>Hear it answer for your trade</h2>
+      <p class="lead">Pick yours to hear a sample call, then talk to it yourself.</p>
+      <div class="trades" id="list"></div>
+    </div>
+  </section>
+
+  <section class="solid" id="services">
+    <div class="in">
+      <h2>What I can set up for you</h2>
+      <div class="offer">
+        <div>
+          <h3>AI receptionist</h3>
+          <p>It picks up when you can't, day or night. It asks what they need, books a time in your calendar and texts you who called.</p>
+        </div>
+        <div class="price">
+          <strong>$1,500</strong>
+          <p>to set up, then $300 a month plus call minutes</p>
+          <a class="btn" data-mail href="mailto:janakrathi7@gmail.com">Ask about yours</a>
+        </div>
+      </div>
+      <div class="also">
+        <div><h3>Website chat</h3><p>Answers questions on your website and books people in while you work.</p><p class="cost">$1,200 to set up, then $250 a month</p></div>
+        <div><h3>Follow-ups and admin</h3><p>Sends quotes, reminders and review requests, and moves details between the tools you already use.</p><p class="cost">From $800 to set up, then $150 a month</p></div>
+      </div>
+      <div class="first"><strong>30% off</strong><p>setup for my first three clients. In return, I ask for an honest review and permission to share the results.</p></div>
+    </div>
+  </section>
+
+  <section class="solid" id="start">
+    <div class="in">
+      <h2>How we get started</h2>
+      <ol class="steps">
+        <li><h3>Tell me how calls go today</h3><p>Send me an email or take my call. Fifteen minutes is enough.</p></li>
+        <li><h3>Approve every answer</h3><p>I write them from your prices, hours and services. You check them before a customer hears them.</p></li>
+        <li><h3>Switch it on</h3><p>You keep your number. Calls you can't pick up go to your receptionist, and I fix anything that needs fixing.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="solid" id="work">
+    <div class="in">
+      <h2>Software I've built</h2>
+      <p class="lead">I also make my own products. The person you talk to is the person who does the work.</p>
+      <div class="work">
+        <a href="https://teamski.in"><span class="shot"><img src="img/teamski.webp" width="1440" height="900" alt="Teamski home page: Your team and its AI agents, working in one place" loading="lazy"></span><h3>Teamski</h3><p>AI agents a whole team can share, with memory and approvals.</p></a>
+        <a href="https://github.com/janakrathi/IdleVerse"><span class="shot"><img src="img/idleverse.webp" width="960" height="600" alt="IdleVerse showing animated song lyrics on a dark screen" loading="lazy"></span><h3>IdleVerse</h3><p>A lyrics screensaver for Spotify and Apple Music, on Windows and Mac.</p></a>
+        <a href="https://janakrathi.github.io/biscuit/"><span class="shot"><img src="img/biscuit.webp" width="1440" height="900" alt="Biscuit home page: The cat who guards your screen time" loading="lazy"></span><h3>Biscuit</h3><p>A cat that guards your screen time. Coming soon to iPhone.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="solid" id="questions">
+    <div class="in faq">
+      <h2>Questions owners ask</h2>
+      <div id="faq">
+        <details open><summary>Will callers know it's an AI?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Yes. It says so at the start of every call, and callers can ask for a person at any time.</p></details>
+        <details><summary>What if it doesn't know the answer?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>It's set up to take a message instead of guessing. You get a text, and you call them back.</p></details>
+        <details><summary>Do I have to change my number?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>No. Your phone rings as usual. Only the calls you miss are forwarded.</p></details>
+        <details><summary>Can my clinic use it?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Only once a HIPAA agreement and the right tools are in place. I won't switch it on for patient calls before that.</p></details>
+        <details><summary>Where are you based?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>India. I take calls during US business hours, and everything is set up remotely.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="in">
+      <h2>What happens when you miss a call?</h2>
+      <p style="margin-inline:auto">Tell me in two lines. I'll reply with how I'd set it up for you.</p>
+      <div class="row"><a class="btn" data-mail href="mailto:janakrathi7@gmail.com">Email janakrathi7@gmail.com</a><button class="btn alt" id="copy" type="button">Copy address</button></div>
+    </div>
+  </section>
+</main>
+<footer><div class="in"><span>© 2026 Janak Rathi</span><a href="https://github.com/janakrathi">GitHub</a><span>Demo calls are simulated, with AI voices.</span></div></footer>
+
+<script>
+(function () {
+  var EMAIL = 'janakrathi7@gmail.com', DEMO = 'https://janakrathi.github.io/missed-call-demo/';
+  var TRADES = [['Plumbing', 'plumbing'], ['Electrical', 'electrical'], ['Heating & air', 'hvac'], ['Auto repair', 'auto-repair'], ['Cleaning', 'cleaning'], ['Real estate', 'real-estate'], ['Hair salon', 'salon'], ['Dental', 'dental'], ['Chiropractic', 'chiropractic'], ['Med spa', 'medspa'], ['Family law', 'family-law'], ['Estate law', 'estate-law']];
+  var CALL = [['a', "Hi, thanks for calling. I'm the AI assistant. What can I help you with?"], ['c', "Water's coming through my kitchen ceiling!"], ['a', "Okay, first, turn your main water valve clockwise until it stops. It's usually near the meter. Can you reach it?"], ['c', "Got it. It's slowing down."], ['a', 'Nice work. I can have a plumber there between eight and nine this morning. Does that work?'], ['c', "Yes. It's Marcus Bell, 512 555 0178."], ['a', "Thanks, Marcus. You're booked, and the plumber has your notes. Keep that valve closed until they arrive."]];
+  var $ = function (id) { return document.getElementById(id); }, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ---------- background beams ---------- */
+  (function () {
+    var ns = 'http://www.w3.org/2000/svg', d = [0.848, -0.53], c = [0.407, -0.913], defs = document.querySelector('.beams defs'), L = $('beamL'), RT = $('beamR'), G = L, K = '#020308';
+    function add(p, tag, at) { var e = document.createElementNS(ns, tag); for (var k in at) e.setAttribute(k, at[k]); p.appendChild(e); return e; }
+    function pt(x, y, l, w) { return [x + l * d[0] + w * c[0], y + l * d[1] + w * c[1]]; }
+    function beam(i, x, y, l, w, stops, rims, light) {
+      var box = [pt(x, y, 0, 0), pt(x, y, l, 0), pt(x, y, l, w), pt(x, y, 0, w)], gr = add(defs, 'linearGradient', { id: 'b' + i, gradientUnits: 'userSpaceOnUse', x1: box[0][0], y1: box[0][1], x2: box[1][0], y2: box[1][1] });
+      stops.forEach(function (s) { add(gr, 'stop', { offset: s[0], 'stop-color': s[1] }); });
+      add(G, 'polygon', { points: box.join(' '), fill: 'url(#b' + i + ')' });
+      add(add(defs, 'clipPath', { id: 'c' + i }), 'polygon', { points: box.join(' ') });
+      var clip = add(G, 'g', { 'clip-path': 'url(#c' + i + ')' });
+      light.forEach(function (b) {
+        var p = add(clip, 'polygon', { 'class': 'run', fill: '#8ea5ff', 'fill-opacity': b[1], points: [pt(x, y, -b[0] - 20, 0), pt(x, y, -20, 0), pt(x, y, -20, w), pt(x, y, -b[0] - 20, w)].join(' ') });
+        p.style.cssText = '--x:' + (l + b[0] + 40) * d[0] + 'px;--y:' + (l + b[0] + 40) * d[1] + 'px;--t:' + b[2] + 's;--d:-' + b[3] + 's';
+      });
+      rims.forEach(function (r) {
+        var a = pt(x, y, r[0] * l, r[1] * w), b = pt(x, y, r[2] * l, r[3] * w), at = { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: r[4], 'stroke-width': r[5] };
+        if (r[6]) { at['stroke-dasharray'] = r[6]; at['class'] = 'dash'; } add(G, 'line', at);
+      });
+    }
+    // placed low and to the sides, so the name and the text stay on clean black
+    G = L; beam(0, -330, 760, 760, 210, [[0, K], [.45, '#0f1f50'], [.8, '#1b3486'], [1, '#081026']], [], [[70, .16, 13, 2]]);
+    G = RT; beam(1, 1010, 560, 720, 170, [[0, '#081026'], [.45, '#1a3278'], [1, '#0a1230']], [[.3, 1, 1, 1, '#5b7dff', 3]], [[46, .2, 11, 7]]);
+    G = L; beam(2, -200, 1130, 900, 130, [[0, '#0a1230'], [.45, '#1f3a94'], [.8, '#3054c4'], [1, '#0a1230']], [[.1, 1, .7, 1, '#8ea5ff', 3, '38 8 14 7']], [[90, .2, 9, 1], [26, .34, 9, 2.2]]);
+    G = RT; beam(3, 900, 1060, 760, 170, [[0, '#0b1534'], [.5, '#284ab2'], [1, '#101d4a']], [[.3, 0, 1, 0, '#a3b5ff', 2]], [[60, .2, 8, 5]]);
+    [[1404, 60, 1348, 184], [74, 300, 12, 440]].forEach(function (l, i) { add(i ? L : RT, 'line', { 'class': 'dash', x1: l[0], y1: l[1], x2: l[2], y2: l[3], stroke: '#a3b5ff', 'stroke-width': 4, 'stroke-dasharray': '24 9 10 24' }); });
+  })();
+
+  /* ---------- links ---------- */
+  TRADES.forEach(function (t) {
+    var a = document.createElement('a'); a.href = DEMO + '?niche=' + t[1]; a.textContent = t[0];
+    a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 0l11 7-11 7z"/></svg>'); $('list').appendChild(a);
+  });
+  var mail = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('AI receptionist for my business') + '&body=' + encodeURIComponent('Hi Janak,\n\nMy business:\nWhat happens when I miss a call:\nBest number to reach me on:\n');
+  document.querySelectorAll('[data-mail]').forEach(function (a) { a.href = mail; });
+  $('copy').onclick = function () {
+    var b = this; function say(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy address'; }, 2200); }
+    if (!navigator.clipboard) return say(EMAIL); navigator.clipboard.writeText(EMAIL).then(function () { say('Copied'); }, function () { say(EMAIL); });
+  };
+  function bar() { $('top').classList.toggle('on', scrollY > 40); } addEventListener('scroll', bar, { passive: true }); bar();
+
+  /* ---------- the demo call ---------- */
+  var ctx, src, rings = [], run = 0, playing = false, phone = $('phone'), log = $('log'), cache = {};
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function load(i) {
+    if (!ctx) return Promise.resolve(null);
+    return cache[i] || (cache[i] = fetch('audio/plumbing-' + i + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (b) { return new Promise(function (ok, no) { ctx.decodeAudioData(b, ok, no); }); }).catch(function () { delete cache[i]; return null; }));
+  }
+  function hush() { [src].concat(rings).forEach(function (n) { if (n) try { n.stop(); } catch (e) {} }); src = null; rings = []; }
+  function ring(sec) {
+    if (!ctx) return;
+    [440, 480].forEach(function (f) {
+      var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.08, t + .02); g.gain.setValueAtTime(.08, t + sec - .03); g.gain.linearRampToValueAtTime(0, t + sec);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + sec); rings.push(o);
+    });
+  }
+  function speak(i, begin) {
+    var me = run, quiet = Math.max(1300, CALL[i][1].length * 58);
+    return Promise.race([load(i), wait(2500)]).then(function (buf) { // slow connection: show the words, skip the voice
+      if (me !== run) return;
+      if (!buf || ctx.state !== 'running') { begin(quiet); return wait(quiet); }
+      return new Promise(function (done) { src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); src.onended = done; src.start(); begin(buf.duration * 1000); setTimeout(done, buf.duration * 1000 + 900); });
+    });
+  }
+  function bubble(who, text, dur) {
+    var d = document.createElement('div'), me = run; d.className = 'line ' + who;
+    if (calm) d.textContent = text;
+    else text.split(' ').forEach(function (w, i, all) { var e = document.createElement('em'); e.textContent = w + (i < all.length - 1 ? ' ' : ''); d.appendChild(e); setTimeout(function () { e.className = 'on'; }, me === run ? dur * .92 * i / all.length : 0); });
+    log.appendChild(d); log.scrollTop = log.scrollHeight;
+  }
+  function screen(s, label, big) { phone.dataset.state = s; $('plabel').textContent = label; $('big').textContent = big; }
+  function button(on, text) { playing = on; $('playText').textContent = text; $('playIcon').setAttribute('d', on ? 'M1 1h12v12H1z' : 'M2 0l11 7-11 7z'); }
+  async function play() {
+    var me = ++run; hush(); log.textContent = ''; button(true, 'Stop the call');
+    var AC = window.AudioContext || window.webkitAudioContext; if (AC && !ctx) ctx = new AC(); if (ctx && ctx.state === 'suspended') ctx.resume();
+    var r = phone.getBoundingClientRect(); if (r.top + 300 > innerHeight) phone.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    CALL.forEach(function (l, i) { load(i); }); screen('ringing', 'You can\u2019t pick up', '(512) 555-0178');
+    for (var k = 0; k < 2; k++) { ring(1.3); await wait(1900); if (me !== run) return; }
+    screen('live', 'Your AI receptionist', 'On the call');
+    for (var i = 0; i < CALL.length; i++) { await speak(i, function (dur) { bubble(CALL[i][0], CALL[i][1], dur); }); if (me !== run) return; await wait(300); if (me !== run) return; }
+    await wait(600); if (me !== run) return; screen('done', 'You get a text', 'Job booked'); button(false, 'Hear it again');
+  }
+  phone.onclick = function () { if (phone.dataset.state === 'idle' && !playing) play(); };
+  $('play').onclick = function () { if (playing) { run++; hush(); screen('idle', 'Demo: incoming call', '(512) 555-0178'); button(false, 'Hear it take a call'); } else play(); };
+})();
+</script>
+</body>
+</html>
