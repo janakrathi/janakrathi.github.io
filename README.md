@@ -28,6 +28,7 @@ The site runs on janakrathi.com, connected 26 December 2026. Old janakrathi.gith
 
 - The domain is managed at sale319766.myorderbox.com. DNS: four `A` records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` record for `www` to `janakrathi.github.io`.
 - The `CNAME` file here tells GitHub Pages about the domain. Do not delete it.
+- Google Search Console: `googlecc84ca1cd50dc929.html` and a `TXT` record prove ownership. Do not delete either. When a page is added, add it to `sitemap.xml`.
 
 Open the pages through a server while working (`python -m http.server`), because the scripts are modules.
 Typefaces: Instrument Sans, Geist and Gelasio, SIL Open Font License (`fonts/OFL.txt`). Call voices are AI generated (Kokoro).
