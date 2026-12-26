@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://janakrathi.com/</loc><lastmod>2026-12-26</lastmod></url><url><loc>https://janakrathi.com/ai/</loc><lastmod>2026-12-26</lastmod></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://janakrathi.com/</loc><lastmod>2026-12-26</lastmod><image:image><image:loc>https://janakrathi.com/img/janak-rathi.jpg</image:loc></image:image></url>
+<url><loc>https://janakrathi.com/ai/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://janakrathi.com/biscuit/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://janakrathi.com/biscuit/help.html</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://janakrathi.com/biscuit/privacy.html</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://janakrathi.com/missed-call-demo/</loc><lastmod>2026-12-26</lastmod></url>
+</urlset>
