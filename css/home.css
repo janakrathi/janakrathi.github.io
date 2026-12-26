@@ -28,7 +28,8 @@ h1{font-weight:700;font-size:clamp(50px,6.6vw,92px);line-height:1.04;letter-spac
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin:6px 0 8px}
 .links a{display:flex;align-items:center;gap:7px;min-height:44px;font-weight:500;font-size:14px;color:var(--ink-2);transition:color .16s}
 .links svg{width:20px;height:20px}
-.ask{display:flex;width:min(100%,410px);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;box-shadow:0 1px 2px rgb(15 26 43/.05),0 10px 26px -14px rgb(47 98 217/.4);transition:border-color .16s,box-shadow .16s}
+.offer{margin:4px 0 12px;font-weight:500;font-size:17px;color:var(--ink);text-wrap:balance}
+.ask{display:flex;width:min(100%,440px);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;box-shadow:0 1px 2px rgb(15 26 43/.05),0 10px 26px -14px rgb(47 98 217/.4);transition:border-color .16s,box-shadow .16s}
 .ask input{flex:1;min-width:0;border:0;background:none;padding:0 10px 0 18px;font-size:16px;outline:0}.ask input::placeholder{color:#66758b;opacity:1}
 .ask:focus-within{border-color:#7fa8f5;box-shadow:0 0 0 4px #dce8fd}
 .ask button{min-height:46px;padding:0 20px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;transition:background .16s,transform .4s var(--out)}.ask button:active{transform:scale(.96)}
@@ -90,7 +91,7 @@ footer>*{min-height:44px;display:flex;align-items:center;transition:color .16s}f
 @media (prefers-reduced-motion:no-preference){
   .js [data-r]{opacity:0;transform:translateY(26px)}.js [data-r].in{opacity:1;transform:none;transition:opacity .7s var(--out) var(--d,0s),transform .9s var(--out) var(--d,0s)}
   .me img{animation:rise 1.1s var(--out) both}@keyframes rise{from{transform:translateY(38px)}}
-  .role,.pills li,.links,.ask{animation:up .8s var(--out) both}.pills li:nth-child(2){animation-delay:.05s}.pills li:nth-child(3){animation-delay:.1s}.pills li:nth-child(4){animation-delay:.15s}.pills li:nth-child(5){animation-delay:.2s}.links{animation-delay:.26s}.ask{animation-delay:.32s}
+  .role,.pills li,.links,.offer,.ask{animation:up .8s var(--out) both}.pills li:nth-child(2){animation-delay:.05s}.pills li:nth-child(3){animation-delay:.1s}.pills li:nth-child(4){animation-delay:.15s}.pills li:nth-child(5){animation-delay:.2s}.links{animation-delay:.2s}.offer{animation-delay:.27s}.ask{animation-delay:.32s}
   @keyframes up{from{opacity:0;transform:translateY(12px)}}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.belt{overflow-x:auto}.hold{display:none}}

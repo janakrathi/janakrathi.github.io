@@ -10,11 +10,11 @@ Two static pages for GitHub Pages. No build step and no dependencies: push it an
 | Email address in the form, form service, booking page, WhatsApp | `js/config.js` |
 | Words, links, prices, questions | `index.html`, `ai/index.html` |
 | Front page look | `css/home.css`, `js/home.js` |
-| The moving characters | `js/field.js` (WebGL; a still picture without a graphics card or with reduced motion) |
+| The moving characters | `js/field-engine.js` (drawing), `js/field.js` (page, mouse, scroll); needs no graphics card |
 | Trades and what their customers say | `js/trades.js` |
 | Business page look | `css/base.css`, `css/sections.css`, `css/demos.css` |
 | Business page call, demos, switches | `js/call.js`, `js/demos.js`, `js/control.js` |
-| Portrait | `img/janak-520.*` and `img/janak-1040.*` (transparent background) |
+| Portrait | `img/me-520.*` and `img/me-1000.*` (transparent background) |
 
 ## Make the form send by itself
 
