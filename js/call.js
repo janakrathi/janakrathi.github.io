@@ -40,7 +40,7 @@ export function startCall() {
     if (!ctx) { ctx = new AC(); analyser = ctx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = .65; analyser.connect(ctx.destination); }
     if (ctx.state === 'suspended') ctx.resume();
   }
-  const load = i => buffers[i] ||= fetch(`audio/plumbing-${i}.mp3`).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).catch(() => { delete buffers[i]; return null; });
+  const load = i => buffers[i] ||= fetch(new URL(`../audio/plumbing-${i}.mp3`, import.meta.url)).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).catch(() => { delete buffers[i]; return null; });
   function hush() { [source, ...rings].forEach(n => { try { n?.stop(); } catch {} }); source = null; rings = []; }
   function ring(sec) { if (!ctx) return; for (const f of [440, 480]) { const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .02); g.gain.setValueAtTime(.07, t + sec - .03); g.gain.linearRampToValueAtTime(0, t + sec); o.connect(g).connect(analyser); o.start(t); o.stop(t + sec); rings.push(o); } }
 

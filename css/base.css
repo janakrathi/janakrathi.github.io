@@ -8,8 +8,10 @@
   --out:cubic-bezier(.22,1,.36,1);
   --spring:linear(0,.021,.075,.149,.235,.326,.418,.506,.588,.663,.73,.788,.838,.88,.915,.943,.966,.983,.997,1.007,1.014,1.018,1.021,1.022,1.022,1.021,1.02,1.018,1.016,1.012,1.007,1.003,1);
 }
+html.ready{scroll-behavior:smooth} /* set once the page has arrived, so a link from elsewhere lands at once */
+@view-transition{navigation:auto}
 *,*:before,*:after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px;background:var(--night)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;background:var(--night)}
 body{margin:0;font:400 17px/1.55 "Instrument Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
 ul,ol{list-style:none}

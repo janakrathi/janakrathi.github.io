@@ -20,6 +20,9 @@ export function startContact() {
   if (WHATSAPP) $('extra').append(el('a', { href: 'https://wa.me/' + WHATSAPP, textContent: 'WhatsApp' }));
   $('copy').addEventListener('click', e => copy(EMAIL, e.currentTarget, 'Copy address'));
 
+  // A question typed on the front page arrives here, ready to send.
+  try { const q = sessionStorage.getItem('ask'); if (q) { form.elements.message.value = q; sessionStorage.removeItem('ask'); } } catch {}
+
   function check(id, shake) {
     const f = form.elements[id], msg = RULES[id](f.value.trim()); $('e-' + id).textContent = msg;
     if (!msg) { f.removeAttribute('aria-invalid'); return true; }

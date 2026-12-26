@@ -53,3 +53,5 @@ all('[data-demo]').forEach(a => a.addEventListener('click', () => openDemo(a.dat
 startContact();
 // A card about missed calls ticks "Missed calls" in the form
 all('[data-topic]').forEach(a => a.addEventListener('click', () => { document.querySelector(`[name=topic][value="${a.dataset.topic}"]`).checked = true; }));
+
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('ready'), 400));
