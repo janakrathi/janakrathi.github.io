@@ -11,10 +11,11 @@ Two static pages for GitHub Pages. No build step and no dependencies: push it an
 | Words, links, prices, questions | `index.html`, `ai/index.html` |
 | Front page look | `css/home.css`, `js/home.js` |
 | The moving characters | `js/field-engine.js` (drawing), `js/field.js` (page, mouse, scroll); needs no graphics card |
-| Trades and what their customers say | `js/trades.js` |
+| Trades in the business page demos | `js/trades.js` |
+| Services in the moving strip | `index.html`, section "band"; logos in `img/strip.svg` (Simple Icons, CC0) |
 | Business page look | `css/base.css`, `css/sections.css`, `css/demos.css` |
 | Business page call, demos, switches | `js/call.js`, `js/demos.js`, `js/control.js` |
-| Portrait | `img/me-520.*` and `img/me-1000.*` (transparent background) |
+| Portrait | `img/portrait-520.*` and `img/portrait-850.*` (transparent background) |
 
 ## Make the form send by itself
 

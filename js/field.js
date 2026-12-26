@@ -17,11 +17,11 @@ export function startField(canvas, { source, cap, dark = false } = {}) {
       try { x.drawImage(source, (r.left - b.left) / sx, top / sy, r.width / sx, r.height / sy); const a = x.getImageData(0, 0, cols, rows).data; mask = new Uint8Array(cols * rows); for (let i = 0; i < mask.length; i++) mask[i] = a[i * 4 + 3] > 120; } catch { /* no picture: plain waves */ }
     }
     const c = cap?.getBoundingClientRect(), f = source?.getBoundingClientRect();
-    send({ type: 'layout', w: b.width, h: b.height, dpr, mask, capC: c ? [c.left - b.left + c.width / 2, c.top - b.top + c.height / 2] : [0, 0], capR: c ? [c.width / 2 + 40, c.height / 2 + 46] : [1, 1], face: f ? [f.left - b.left + f.width / 2, f.top - b.top + f.height * .24] : [b.width / 2, b.height / 2] });
+    send({ type: 'layout', w: b.width, h: b.height, dpr, mask, capC: c ? [c.left - b.left + c.width / 2, c.top - b.top + c.height / 2] : [0, 0], capR: c ? [c.width / 2 + 40, c.height / 2 + 46] : [1, 1], face: f ? [f.left - b.left + f.width * .46, f.top - b.top + f.height * .24] : [b.width / 2, b.height / 2] });
   }
   return ready.then(() => {
-    let seen = false, paused = false, on = false, wait = 0, first = true, lastY = scrollY, move = null;
-    const run = () => { const now = seen && !document.hidden && !paused; if (now !== on) send({ type: 'run', on: on = now }); };
+    let seen = false, on = false, wait = 0, first = true, lastY = scrollY, move = null;
+    const run = () => { const now = seen && !document.hidden; if (now !== on) send({ type: 'run', on: on = now }); };
     const at = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
     new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => { first = false; layout(); }, first ? 0 : 140); }).observe(canvas);
     new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; run(); }).observe(canvas); document.addEventListener('visibilitychange', run);
@@ -31,6 +31,5 @@ export function startField(canvas, { source, cap, dark = false } = {}) {
       addEventListener('scroll', () => { const y = scrollY, by = Math.abs(y - lastY); lastY = y; if (on && by < 1500) send({ type: 'scroll', by }); }, { passive: true });
       document.documentElement.addEventListener('pointerleave', () => send({ type: 'leave' }));
     }
-    return { pause(p) { paused = p; run(); } };
   });
 }

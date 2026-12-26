@@ -75,11 +75,7 @@ section[id]{scroll-margin-top:-84px} /* jump links put the whole section under t
 .bar.top:before{opacity:0}
 .bar .wrap{position:relative;height:68px;display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center;gap:9px;min-height:44px;margin-right:auto;font-weight:600;font-size:18px;letter-spacing:-.015em;text-decoration:none;white-space:nowrap}
-.brand svg{width:24px;height:24px;stroke:none}
-.brand path{transition:transform .5s var(--spring)}
-.brand-blue{fill:var(--blue)}
-[data-theme=dark] .brand-blue{fill:#5b7dff}
-.brand:hover .brand-blue{transform:translateX(2px)}
+.brand svg{width:35px;height:22px}
 .bar nav{display:flex;gap:2px}
 .bar nav a{position:relative;min-height:44px;display:flex;align-items:center;padding:0 12px;font-size:16px;font-weight:500;text-decoration:none;opacity:.78;transition:opacity .2s}
 .bar nav a:after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--out)}
