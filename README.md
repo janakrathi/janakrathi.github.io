@@ -22,13 +22,12 @@ Until `FORM_ENDPOINT` is set in `js/config.js`, the form opens the visitor's ema
 Paste the address of a form service that accepts JSON (Formspree, for example) and it sends, with success and error messages.
 `BOOKING_URL` and `WHATSAPP` add a link beside the email address when they are filled in.
 
-## Connect janakrathi.com
+## Domain
 
-Only after the domain is bought and its DNS points here:
+The site runs on janakrathi.com, connected 26 December 2026. Old janakrathi.github.io links forward to it.
 
-1. DNS: four `A` records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` record for `www` to `janakrathi.github.io`
-2. Add a file named `CNAME` containing `janakrathi.com`, then turn on "Enforce HTTPS" in the Pages settings
-3. Replace `janakrathi.github.io` with `janakrathi.com` in both pages, `robots.txt`, `sitemap.xml` and `CALL_DEMO` in `js/config.js`
+- The domain is managed at sale319766.myorderbox.com. DNS: four `A` records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` record for `www` to `janakrathi.github.io`.
+- The `CNAME` file here tells GitHub Pages about the domain. Do not delete it.
 
 Open the pages through a server while working (`python -m http.server`), because the scripts are modules.
 Typefaces: Instrument Sans, Geist and Gelasio, SIL Open Font License (`fonts/OFL.txt`). Call voices are AI generated (Kokoro).

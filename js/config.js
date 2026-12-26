@@ -11,4 +11,4 @@ export const BOOKING_URL = '';
 // Digits only, with country code. Empty: no WhatsApp link is shown.
 export const WHATSAPP = '';
 
-export const CALL_DEMO = 'https://janakrathi.github.io/missed-call-demo/';
+export const CALL_DEMO = 'https://janakrathi.com/missed-call-demo/';
