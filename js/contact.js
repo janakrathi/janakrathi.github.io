@@ -1,5 +1,5 @@
-// The consultation form. With FORM_ENDPOINT set in config.js it sends the message; without it, it opens the visitor's email app.
-import { $, all, calm, el, icon } from './util.js';
+// The audit form. With FORM_ENDPOINT set in config.js it sends the message; without it, it opens the visitor's email app.
+import { $, calm, el, icon } from './util.js';
 import { EMAIL, FORM_ENDPOINT, BOOKING_URL, WHATSAPP } from './config.js';
 
 const RULES = {
@@ -15,13 +15,19 @@ async function copy(text, button, back) {
 
 export function startContact() {
   const form = $('form'), fields = $('fields'), done = $('done'), send = $('send');
-  if (FORM_ENDPOINT) $('how').textContent = 'I only use your details to reply to you.';
+  if (FORM_ENDPOINT) $('how2').textContent = 'I only use your details to reply to you.';
   if (BOOKING_URL) $('extra').append(el('a', { href: BOOKING_URL, textContent: 'Pick a time' }));
   if (WHATSAPP) $('extra').append(el('a', { href: 'https://wa.me/' + WHATSAPP, textContent: 'WhatsApp' }));
   $('copy').addEventListener('click', e => copy(EMAIL, e.currentTarget, 'Copy address'));
 
   // A question typed on the front page arrives here, ready to send.
   try { const q = sessionStorage.getItem('ask'); if (q) { form.elements.message.value = q; sessionStorage.removeItem('ask'); } } catch {}
+
+  // Picking a service puts its name on the message; it can be taken off again.
+  const about = $('about'), topic = form.elements.topic;
+  function pick(name) { topic.value = name; about.firstElementChild.textContent = name && `About: ${name}`; about.hidden = !name; }
+  document.querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => pick(a.dataset.topic)));
+  $('aboutOff').addEventListener('click', () => { pick(''); form.elements.name.focus(); });
 
   function check(id, shake) {
     const f = form.elements[id], msg = RULES[id](f.value.trim()); $('e-' + id).textContent = msg;
@@ -42,8 +48,8 @@ export function startContact() {
   form.addEventListener('submit', async e => {
     e.preventDefault(); if (form.elements.website.value) return;
     const bad = Object.keys(RULES).filter(id => !check(id, true)); if (bad.length) { form.elements[bad[0]].focus(); return; }
-    const v = id => form.elements[id].value.trim(), topics = all('[name=topic]:checked', form).map(x => x.value);
-    const subject = `Consultation: ${topics.join(', ') || 'AI automation'}`, body = `Hi Janak,\n\n${v('message')}\n${topics.length ? `\nWhat I want to fix: ${topics.join(', ')}\n` : ''}\n${v('name')}\n${v('email')}`;
+    const v = id => form.elements[id].value.trim(), topics = [form.elements.topic.value].filter(Boolean);
+    const subject = `Free audit${topics.length ? ': ' + topics[0] : ''}`, body = `Hi Janak,\n\n${v('message')}\n${topics.length ? `\nI'm asking about: ${topics[0]}\n` : ''}\n${v('name')}\n${v('email')}`;
     const copyButton = el('button', { type: 'button', className: 'btn alt', textContent: 'Copy message', onclick: ev => copy(body, ev.currentTarget, 'Copy message') });
 
     if (!FORM_ENDPOINT) {
@@ -59,6 +65,6 @@ export function startContact() {
     } catch {
       result(false, "Your message didn't go through", `Nothing was lost. Try again, or copy it and email ${EMAIL}.`, el('div', { className: 'row' }, back('Try again'), copyButton));
     }
-    send.removeAttribute('aria-busy'); send.textContent = 'Book your free consultation';
+    send.removeAttribute('aria-busy'); send.textContent = 'Ask for my free audit';
   });
 }

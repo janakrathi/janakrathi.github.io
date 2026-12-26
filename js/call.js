@@ -1,31 +1,30 @@
-// The live call in the hero. It plays silently by itself; "Play with sound" plays the same call with its recorded voices.
+// The sample call. It plays silently by itself; "Play with sound" plays the same call with its recorded voices.
 import { $, all, calm, el } from './util.js';
 
 const NUMBER = '(512) 555-0178';
 const LINES = [
-  ['a', "Hi, thanks for calling. I'm the AI assistant. What can I help you with?"],
-  ['c', "Water's coming through my kitchen ceiling!", { need: 'Water through kitchen ceiling', urgency: 'Urgent, today' }],
-  ['a', "Okay, first, turn your main water valve clockwise until it stops. It's usually near the meter. Can you reach it?"],
-  ['c', "Got it. It's slowing down.", { note: 'Main valve is now off' }],
+  ['a', "Hi, thanks for calling. I’m the AI assistant. What can I help you with?"],
+  ['c', "Water’s coming through my kitchen ceiling!", { need: 'Water through kitchen ceiling', urgency: 'Urgent, today' }],
+  ['a', "Okay, first, turn your main water valve clockwise until it stops. It’s usually near the meter. Can you reach it?"],
+  ['c', "Got it. It’s slowing down."],
   ['a', 'Nice work. I can have a plumber there between eight and nine this morning. Does that work?'],
-  ['c', "Yes. It's Marcus Bell, 512 555 0178.", { name: 'Marcus Bell', phone: NUMBER, book: true }],
-  ['a', "Thanks, Marcus. You're booked, and the plumber has your notes. Keep that valve closed until they arrive."]
+  ['c', "Yes. It’s Marcus Bell, 512 555 0178.", { name: 'Marcus Bell', phone: NUMBER, visit: 'Today, 8 to 9 am' }],
+  ['a', "Thanks, Marcus. You’re booked, and the plumber has your notes. Keep that valve closed until they arrive."]
 ];
-const STAGES = ['Customer calls', 'AI answers', 'Lead qualified', 'Visit booked', 'You get a text'];
 
 export function startCall() {
-  const box = $('console'), log = $('log'), rail = $('rail'), cv = $('wave'), hold = $('hold'), sound = $('sound');
-  const panes = { call: box.querySelector('.p-call'), lead: box.querySelector('.p-lead'), day: box.querySelector('.p-day') };
+  const box = $('console'), log = $('log'), cv = $('wave'), hold = $('hold'), sound = $('sound');
+  const panes = { call: box.querySelector('.p-call'), lead: box.querySelector('.p-lead') };
   let run = 0, loud = false, held = false, seen = true, talking = 0, clock = 0, ctx, analyser, source, rings = [];
   const buffers = {};
 
   /* ----- what is on screen ----- */
-  function stage(n) { box.dataset.stage = n; rail.dataset.now = STAGES[n]; [...rail.children].forEach((li, i) => li.classList.toggle('on', i <= n)); }
+  function stage(n) { box.dataset.stage = n; }
   function light(p) { panes[p].classList.remove('lit'); void panes[p].offsetWidth; panes[p].classList.add('lit'); }
   function field(k, v) { const d = box.querySelector(`[data-f=${k}]`), dd = d.querySelector('dd'); dd.textContent = ''; dd.append(k === 'urgency' ? el('mark', { textContent: v }) : v); d.classList.add('on'); }
   function time(ms) { const s = Math.floor(ms / 1000); $('callTime').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
-  function finished() { stage(4); $('slot').classList.add('on'); $('ownerText').classList.add('on'); all('[data-f]', box).forEach(d => d.classList.add('on')); }
-  function clear() { log.textContent = ''; log.classList.add('live'); clock = 0; talking = 0; $('slot').classList.remove('on'); $('ownerText').classList.remove('on'); all('[data-f]', box).forEach(d => d.classList.remove('on')); }
+  function finished() { stage(4); $('ownerText').classList.add('on'); all('[data-f]', box).forEach(d => d.classList.add('on')); }
+  function clear() { log.textContent = ''; log.classList.add('live'); clock = 0; talking = 0; $('ownerText').classList.remove('on'); all('[data-f]', box).forEach(d => d.classList.remove('on')); }
   function label(el, icon, text) { el.querySelector('use').setAttribute('href', '#i-' + icon); const s = el.querySelector('span'); if (s) s.textContent = text; else el.setAttribute('aria-label', text); }
 
   /* ----- time that stops when the call is paused or out of sight ----- */
@@ -59,20 +58,19 @@ export function startCall() {
   }
 
   async function play() {
-    const me = ++run; hush(); clear(); box.calling = false; held = false; label(hold, 'pause', 'Pause the simulation'); hold.hidden = calm && !loud; time(0);
+    const me = ++run; hush(); clear(); box.calling = false; held = false; label(hold, 'pause', 'Pause the sample call'); hold.hidden = calm && !loud; time(0);
     if (loud) LINES.forEach((_, i) => load(i));
     stage(0); light('call'); $('callState').textContent = 'Incoming call, ' + NUMBER; box.classList.add('ringing');
-    for (let k = 0; k < (loud ? 2 : 1); k++) { if (loud) ring(1.3); await wait(1900, me); if (me !== run) return; }
-    box.classList.remove('ringing'); box.calling = true; stage(1); light('call'); $('callState').textContent = 'Your AI receptionist is on the call';
+    for (let k = 0; k < (loud ? 2 : 1); k++) { if (loud) ring(1.3); await wait(loud ? 1900 : 900, me); if (me !== run) return; }
+    box.classList.remove('ringing'); box.calling = true; stage(1); light('call'); $('callState').textContent = 'The AI agent is on the call';
     for (let i = 0; i < LINES.length; i++) {
       await speak(i, me); if (me !== run) return;
       const got = LINES[i][2]; if (!got) continue;
-      const { book, ...fields } = got; if (box.dataset.stage < 2) stage(2); light('lead');
-      for (const k in fields) { field(k, fields[k]); await wait(230, me); if (me !== run) return; }
-      if (book) { await wait(450, me); if (me !== run) return; stage(3); light('day'); $('slot').classList.add('on'); await wait(350, me); if (me !== run) return; }
+      if (box.dataset.stage < 2) stage(2); light('lead');
+      for (const k in got) { field(k, got[k]); await wait(230, me); if (me !== run) return; }
     }
     box.calling = false; $('callState').textContent = 'Call finished'; await wait(300, me); if (me !== run) return;
-    stage(4); light('day'); $('ownerText').classList.add('on');
+    stage(4); light('lead'); $('ownerText').classList.add('on');
     if (loud) { loud = false; label(sound, 'play', 'Play again with sound'); hold.hidden = true; return; } // after the real voices, stay on the result
     await wait(6500, me); if (me === run) play();
   }
@@ -82,7 +80,7 @@ export function startCall() {
     loud = true; wake(); label(sound, 'pause', 'Stop the call'); play();
     const r = box.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) box.scrollIntoView({ block: r.height > innerHeight - 90 ? 'start' : 'end', behavior: calm ? 'auto' : 'smooth' });
   });
-  hold.addEventListener('click', () => { held = !held; if (ctx) held ? ctx.suspend() : ctx.resume(); label(hold, held ? 'play' : 'pause', held ? 'Continue the simulation' : 'Pause the simulation'); });
+  hold.addEventListener('click', () => { held = !held; if (ctx) held ? ctx.suspend() : ctx.resume(); label(hold, held ? 'play' : 'pause', held ? 'Continue the sample call' : 'Pause the sample call'); });
 
   /* ----- the voice line ----- */
   const g = cv.getContext('2d'), bins = new Uint8Array(128), level = new Float32Array(56);
@@ -94,7 +92,7 @@ export function startCall() {
       const gap = Math.round(3 * r), bw = Math.max(1, (w - gap * (n - 1)) / n);
       for (let i = 0; i < n; i++) {
         const edge = Math.sin(Math.PI * (i + .5) / n), want = loud && analyser ? bins[2 + Math.round(Math.abs(i - n / 2) * 1.2)] / 255 : held ? 0 : talking * edge * (.35 + .65 * Math.abs(Math.sin(t / 190 + i * .8) * Math.sin(t / 310 + i * 1.7)));
-        level[i] += (want - level[i]) * .28; const bh = Math.max(2 * r, level[i] * h); g.fillStyle = level[i] > .05 ? '#9db0ff' : '#33405f'; g.fillRect(i * (bw + gap), (h - bh) / 2, bw, bh);
+        level[i] += (want - level[i]) * .28; const bh = Math.max(2 * r, level[i] * h); g.fillStyle = level[i] > .05 ? '#c4d1ff' : '#4b4d53'; g.fillRect(i * (bw + gap), (h - bh) / 2, bw, bh);
       }
     }
     requestAnimationFrame(draw);
