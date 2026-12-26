@@ -27,7 +27,7 @@
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" type="image/avif" href="img/portrait-520.avif" imagesrcset="img/portrait-520.avif 1x, img/portrait-850.avif 2x" fetchpriority="high">
+<link rel="preload" as="image" type="image/svg+xml" href="img/portrait.svg" fetchpriority="high">
 <link rel="stylesheet" href="css/home.css">
 <link rel="modulepreload" href="js/util.js"><link rel="modulepreload" href="js/field.js"><link rel="modulepreload" href="js/tug.js">
 <script>document.documentElement.classList.add('js')</script>
@@ -70,10 +70,9 @@
       </form>
       </div>
     </div>
-    <picture class="me">
-      <source type="image/avif" srcset="img/portrait-520.avif 1x, img/portrait-850.avif 2x">
-      <img id="me" src="img/portrait-520.webp" srcset="img/portrait-850.webp 2x" width="660" height="520" alt="Janak Rathi, smiling, in glasses and a dark jumper" fetchpriority="high">
-    </picture>
+    <div class="me">
+      <img id="me" src="img/portrait.svg" width="1062" height="850" alt="Janak Rathi, smiling, in glasses and a dark jumper, drawn in blue pixels and characters" fetchpriority="high">
+    </div>
   </section>
 
   <!-- ==================== Strip ==================== -->

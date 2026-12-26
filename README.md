@@ -14,7 +14,7 @@ Two static pages for GitHub Pages. No build step and no dependencies: push it an
 | Services in the moving strip | `index.html`, section "band"; logos in `img/strip.svg` (Simple Icons, CC0) |
 | Audit page look | `css/audit.css` |
 | Audit page block stack, moving marks, sample call | `js/stack.js`, `js/signals.js`, `js/call.js` |
-| Portrait | `img/portrait-520.*` and `img/portrait-850.*` (transparent background) |
+| Portrait | `img/portrait.svg` (pixels and characters, transparent background), drawn from the photo in `img/portrait-850.*`; `img/portrait-520.*` is the small photo |
 
 ## Make the form send by itself
 
