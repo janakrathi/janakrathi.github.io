@@ -3,7 +3,7 @@
 Two static pages for GitHub Pages. No build step and no dependencies: push it and it's live.
 
 - `index.html`: the front page (profile, trades strip, work)
-- `ai/index.html`: the AI Audit page (block stack, sample call, services, missed-call sums, work, prices, contact form)
+- `ai/index.html`: the AI Audit page (block stack, sample call, services, missed-call sums, prices, contact form)
 
 | To change | Edit |
 |---|---|

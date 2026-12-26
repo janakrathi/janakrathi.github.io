@@ -193,28 +193,11 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
 .cur button:hover{color:var(--ink)}
 .cur [aria-checked=true]{background:#38393c;color:var(--ink)}
 
-/* Work */
-.arrows{display:flex;gap:10px;padding-bottom:6px}
-.reel{--pad:max(clamp(20px,4.5vw,65px),(100vw - 1240px)/2);display:flex;gap:28px;margin:clamp(36px,4.5vw,64px) calc(50% - 50vw) 0;padding-inline:var(--pad);scroll-padding-inline:var(--pad);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.reel::-webkit-scrollbar{display:none}
-.reel li{flex:0 0 min(820px,82vw);scroll-snap-align:start}
-.reel a{display:block;text-decoration:none}
-.shot{display:block;padding:clamp(16px,4.4vw,60px) clamp(16px,4.4vw,60px) 0;border-radius:24px;background:linear-gradient(160deg,#e6ecff,#aebdf5);overflow:hidden}
-.shot img{width:100%;aspect-ratio:16/9.4;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;box-shadow:0 24px 60px -18px rgb(23 34 77/.55);transition:transform .8s var(--out)}
-.cap{display:flex;align-items:baseline;gap:14px;margin-top:20px}
-.cap b{font-size:22px;font-weight:500;letter-spacing:-.03em}
-.cap span{color:var(--soft)}
-.cap svg{width:18px;height:18px;margin-left:auto;align-self:center;flex:none}
-@media (hover:hover){.reel a:hover img{transform:translateY(-8px)}}
-
 /* You deal with me */
-.me .wrap{align-items:center}
-.me p{margin-top:28px;font-size:20px;color:var(--soft);max-width:24em}
+.me p{font-size:clamp(20px,1.9vw,27px);line-height:1.42;letter-spacing:-.02em;color:var(--soft)}
 .me ul{margin-top:32px;display:grid;gap:14px}
 .me li{display:flex;gap:14px;align-items:flex-start}
 .me li svg{width:20px;height:20px;margin-top:4px;color:var(--ice);flex:none}
-.me picture{display:block;border-radius:24px;overflow:hidden;background:linear-gradient(165deg,#e6ecff,#9fb1f3);padding-top:44px}
-.me img{width:108%;max-width:none;margin-left:-4%}
 
 /* Questions */
 #faq{margin-top:-14px}
@@ -300,7 +283,6 @@ footer a:hover{color:var(--ink)}
   .services p{grid-row:2;margin:0}
   .services svg{grid-row:1/3;grid-column:2}
   .sum{align-self:auto;margin-top:16px}
-  .me picture{margin-top:12px}
   .contact .form{margin-top:16px}
 }
 @media (max-width:520px){
@@ -310,9 +292,6 @@ footer a:hover{color:var(--ink)}
   .controls{flex-wrap:wrap}
   .controls .btn{flex:1}
   .controls .link{margin:0;flex-basis:100%}
-  .cap{flex-wrap:wrap;gap:2px 12px}
-  .cap b{flex:1}
-  .cap span{order:3;flex-basis:100%}
   .form .btn,#send{width:100%}
   footer span{flex-basis:100%}
   .p-lead{height:432px}

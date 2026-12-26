@@ -60,13 +60,6 @@ function sum(jump) {
 ranges.forEach(r => r.addEventListener('input', () => sum()));
 choice($('cur'), 'radio', b => { unit = b.dataset.v; sum(true); }); sum(true);
 
-/* ---------- projects ---------- */
-const reel = $('reel'), prev = $('prev'), next = $('next');
-const ends = () => { prev.disabled = reel.scrollLeft < 8; next.disabled = reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 8; };
-const slide = d => reel.scrollBy({ left: d * (reel.children[1].offsetLeft - reel.children[0].offsetLeft), behavior: calm ? 'auto' : 'smooth' });
-prev.addEventListener('click', () => slide(-1)); next.addEventListener('click', () => slide(1));
-reel.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
-
 for (const name of ['hero', 'say', 'services', 'faq', 'contact']) signals(document.querySelector('.' + name), name);
 startCall();
 startContact();
