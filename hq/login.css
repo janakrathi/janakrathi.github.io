@@ -1,0 +1,16 @@
+@font-face{font-family:Geist;src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+#door{min-height:100svh;display:grid;place-items:center;padding:24px;background:#fff;color:#111;font:400 17px/1.45 Geist,"Segoe UI",system-ui,sans-serif}
+body{margin:0}
+#door[hidden]{display:none}
+#login{width:min(340px,100%);display:grid;gap:16px}
+#login img{display:block;margin-bottom:4px}
+#login h1{font-size:30px;font-weight:600;letter-spacing:-.03em;margin:0 0 8px;line-height:1.2}
+#login label{display:grid;gap:6px;font-weight:500}
+#login input{font:inherit;font-weight:400;min-height:50px;padding:0 14px;border:1.5px solid #8a8a8a;border-radius:11px;background:#fff;color:#111;width:100%;box-sizing:border-box}
+#login button{font:inherit;font-weight:600;min-height:50px;border:0;border-radius:11px;background:#111;color:#fff;cursor:pointer}
+#login button:hover{background:#333}
+#login button:disabled{background:#767676;cursor:default}
+#login :focus-visible{outline:3px solid #111;outline-offset:2px}
+#wrong{margin:0;color:#b3261e;font-weight:500}
+#wrong:empty{display:none}
+@media(prefers-color-scheme:dark){#door{background:#121317;color:#eceef3}#login input{background:#1b1d23;color:#eceef3;border-color:#6d7380}#login button{background:#eceef3;color:#121317}#login button:hover{background:#fff}#login :focus-visible{outline-color:#eceef3}#wrong{color:#ff9d95}#login img{background:#fff;border-radius:14px}}
